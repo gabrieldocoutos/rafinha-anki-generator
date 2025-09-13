@@ -2,7 +2,7 @@ function formatAnkiCloze(text) {
   // 1) Replace words with preview (WORD/PREVIEW)
   text = text.replace(
     /([A-ZÁÉÍÓÚÂÊÎÔÛÃÕÇ]+)\/([A-ZÁÉÍÓÚÂÊÎÔÛÃÕÇ]+)/g,
-    (_, word, preview) => {
+    (match, word, preview) => {
       return `{{c1::<font color="#7fffd4">${word.toLowerCase()}</font>::<font color="#ff0000">${preview.toLowerCase()}</font>}}`;
     }
   );
@@ -10,13 +10,26 @@ function formatAnkiCloze(text) {
   // 2) Replace words without preview (WORD)
   text = text.replace(
     /([A-ZÁÉÍÓÚÂÊÎÔÛÃÕÇ]+)/g,
-    (_, word) => {
+    (match, word) => {
       return `{{c1::<font color="#7fffd4">${word.toLowerCase()}</font>}}`;
     }
   );
 
+  // 3) Highlight ;v;word;
+  text = text.replace(
+    /;v;([^;]+);/g,
+    (match, word) => `<span style="background-color: #90ee90">${word}</span>`
+  );
+
+  // 4) Highlight ;r;word;
+  text = text.replace(
+    /;r;([^;]+);/g,
+    (match, word) => `<span style="background-color: #ffb6c1">${word}</span>`
+  );
+
   return text;
 }
+
 
 document.addEventListener('DOMContentLoaded', function() {
   const inputText = document.getElementById('input-text');
