@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Gerador de Cloze Anki ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pink-pastel': '#fdf2f8',
+                        'purple-pastel': '#faf5ff',
+                        'rose-light': '#ffe4e6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #ffe4e6 100%);
+        }
+        .sparkle::before {
+            content: '✨';
+            margin-right: 8px;
+        }
+        .heart::before {
+            content: '💖';
+            margin-right: 8px;
+        }
+        .star::before {
+            content: '⭐';
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 bg-clip-text text-transparent mb-4 sparkle">
+                Gerador de Cloze Anki
+            </h1>
+            <p class="text-gray-600 text-lg font-light">Transforme seus textos em cartões de estudos lindos! 🌸</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-8">
+            <!-- Input Section -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100">
+                <label for="input-text" class="block text-lg font-semibold text-gray-800 mb-4 heart">
+                    Digite seu texto aqui:
+                </label>
+                <textarea
+                    id="input-text"
+                    placeholder="Cole seu texto aqui! Use PALAVRA para cloze simples ou PALAVRA/DICA para cloze com dica 💕"
+                    class="w-full h-32 p-4 border-2 border-pink-200 rounded-2xl focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all duration-300 resize-none text-gray-700 placeholder-gray-400"
+                ></textarea>
+            </div>
+
+            <!-- Output Section -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 relative">
+                <label for="output-text" class="block text-lg font-semibold text-gray-800 mb-4 star">
+                    Seu Cloze Anki gerado:
+                </label>
+                <div class="relative">
+                    <textarea
+                        id="output-text"
+                        readonly
+                        placeholder="Seu texto transformado aparecerá aqui como mágica! ✨"
+                        class="w-full h-40 p-4 bg-gradient-to-br from-pink-50 to-purple-50 border-2 border-purple-200 rounded-2xl text-gray-700 resize-none placeholder-gray-400"
+                    ></textarea>
+
+                    <!-- Copy Button -->
+                    <button
+                        id="copy-button"
+                        class="absolute top-3 right-3 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white px-4 py-2 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                    >
+                        💗 Copiar
+                    </button>
+                </div>
+
+                <!-- Success Message -->
+                <div id="success-message" class="mt-4 text-center text-pink-600 font-medium hidden">
+                    <span class="inline-flex items-center bg-pink-100 px-4 py-2 rounded-full">
+                        🎉 Copiado com sucesso! 🎉
+                    </span>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="bg-white/50 backdrop-blur-sm rounded-3xl p-6 border border-rose-100">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                    🌟 Como usar:
+                </h3>
+                <ul class="space-y-2 text-gray-600">
+                    <li class="flex items-start">
+                        <span class="text-pink-500 mr-2">💝</span>
+                        <span>Para cloze simples: escreva a palavra em <strong>MAIÚSCULAS</strong></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-purple-500 mr-2">💖</span>
+                        <span>Para cloze com dica: escreva <strong>PALAVRA/DICA</strong></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-rose-500 mr-2">🌸</span>
+                        <span>Exemplo: "A energia é armazenada em <strong>MOLÉCULAS/ATP</strong>."</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12 text-gray-500 text-sm">
+            <p>Feito com 💖 para facilitar seus estudos</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
