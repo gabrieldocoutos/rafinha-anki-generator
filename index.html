@@ -4,6 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>✨ Gerador de Cloze Anki ✨</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Transforme seus textos em cartões de estudos Anki lindos! 🌸">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cloze Anki">
+    <meta name="msapplication-TileColor" content="#fdf2f8">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Favicons and Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icon-152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="/icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -123,5 +144,85 @@
     </div>
 
     <script src="script.js"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('✨ Service Worker registrado com sucesso:', registration.scope);
+
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New version available
+                                    console.log('🆕 Nova versão disponível!');
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.log('💔 Falha no registro do Service Worker:', error);
+                    });
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        let installButton;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('💖 PWA install prompt apareceu!');
+            e.preventDefault();
+            deferredPrompt = e;
+
+            // Show install button
+            showInstallButton();
+        });
+
+        function showInstallButton() {
+            // Create install button
+            const installBtn = document.createElement('button');
+            installBtn.innerHTML = '📱 Instalar App';
+            installBtn.className = 'fixed bottom-6 right-6 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 font-medium text-sm z-50';
+            installBtn.id = 'install-button';
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`🎯 User response: ${outcome}`);
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                }
+            });
+
+            document.body.appendChild(installBtn);
+            installButton = installBtn;
+
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                if (installButton) {
+                    installButton.style.opacity = '0.7';
+                }
+            }, 10000);
+        }
+
+        // Handle successful app install
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('🎉 App instalado com sucesso!');
+            if (installButton) {
+                installButton.style.display = 'none';
+            }
+        });
+
+        // Check if app is already installed (standalone mode)
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            console.log('📱 App rodando em modo standalone!');
+        }
+    </script>
 </body>
 </html>

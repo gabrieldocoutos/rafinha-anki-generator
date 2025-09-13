@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #ffe4e6 100%);
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 10px;
+            border-radius: 15px;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .size-label {
+            font-weight: bold;
+            color: #ec4899;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Gerador de Ícones PWA</h1>
+    <p>Clique no botão para gerar todos os ícones necessários:</p>
+    <button onclick="generateAllIcons()" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer;">
+        ✨ Gerar Ícones
+    </button>
+
+    <div id="icons-container"></div>
+
+    <script>
+        function generateAllIcons() {
+            const sizes = [16, 32, 72, 96, 128, 144, 152, 192, 384, 512];
+            const container = document.getElementById('icons-container');
+            container.innerHTML = '';
+
+            sizes.forEach(size => {
+                const iconContainer = document.createElement('div');
+                iconContainer.className = 'icon-container';
+
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#fdf2f8');
+                gradient.addColorStop(0.5, '#ec4899');
+                gradient.addColorStop(1, '#8b5cf6');
+
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Add rounded corners effect
+                ctx.globalCompositeOperation = 'destination-in';
+                ctx.beginPath();
+                const cornerRadius = size * 0.2;
+                ctx.roundRect(0, 0, size, size, cornerRadius);
+                ctx.fill();
+                ctx.globalCompositeOperation = 'source-over';
+
+                // Add sparkle emoji in center
+                ctx.fillStyle = 'white';
+                ctx.font = `${size * 0.4}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('✨', size / 2, size / 2);
+
+                // Add smaller decorative elements
+                if (size >= 96) {
+                    ctx.font = `${size * 0.15}px Arial`;
+                    ctx.fillText('🌸', size * 0.2, size * 0.3);
+                    ctx.fillText('💖', size * 0.8, size * 0.3);
+                    ctx.fillText('⭐', size * 0.2, size * 0.8);
+                    ctx.fillText('💕', size * 0.8, size * 0.8);
+                }
+
+                iconContainer.appendChild(canvas);
+
+                const label = document.createElement('div');
+                label.className = 'size-label';
+                label.textContent = `${size}x${size}`;
+                iconContainer.appendChild(label);
+
+                const downloadBtn = document.createElement('a');
+                downloadBtn.textContent = 'Download';
+                downloadBtn.href = canvas.toDataURL('image/png');
+                downloadBtn.download = `icon-${size}.png`;
+                downloadBtn.style.display = 'block';
+                downloadBtn.style.marginTop = '5px';
+                downloadBtn.style.color = '#ec4899';
+                downloadBtn.style.textDecoration = 'none';
+                downloadBtn.style.fontSize = '12px';
+                iconContainer.appendChild(downloadBtn);
+
+                container.appendChild(iconContainer);
+            });
+        }
+
+        // Polyfill for roundRect if not supported
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+                return this;
+            };
+        }
+    </script>
+</body>
+</html>
